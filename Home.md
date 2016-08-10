@@ -19,3 +19,15 @@ These are exposed as a commonJS module and the sample template consumes them via
 TrcWeb hosts a curated gallery of plugins. 
 Contact Info@Voter-Science.com to submit a plugin to the gallery. 
 
+### Cooperating between plugins
+
+You can provide a direct link to a plugin by appending '&plugin=MyPlugin' to the TRC login link. 
+   `https://canvas.voter-science.com/home/sheet?code=xxxx&plugin=MyPlugin`
+
+
+Plugins can also link to each other. PluginMain() is passed an options parameter with a URL that can be constructed to :
+* a) specify a plugin Id (from that plugin's manifest) to jump to that specific plugin. or b) specify a set of tags to select from a list of plugins matching those tags. 
+* pass it a specific RecId to indicate that the plugin "show" that RecId. The specific behavior there depends on the plugin.  A plugin should have the "_single" tag if supports this behavior. 
+
+For example, the [Search Plugin](https://github.com/Voter-Science/TrcPlugin.Search) lets you search for a specific record, and then jump to another plugin (Map, History, etc) to view that individual in more detail.
+

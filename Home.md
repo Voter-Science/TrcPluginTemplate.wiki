@@ -6,7 +6,7 @@ The TRCWeb application is extensible via "plugins". A plugin runs 100% client si
 
 1. [[PluginManifest.json|PluginManifest.Json]] - the manifest file describing the plugin. This is used to register the plugin.  
 2. Index.html - this is the main entry point.  This renders the basic html frame for the plugin. See https://github.com/Voter-Science/TrcPluginTemplate/blob/master/public/index.html for an example. 
-3. Logo.png - a logo for the plugin. 
+3. Logo.png - a logo for the plugin. This is sized to 48x48 pixels. 
 4. PluginMain() - a top-level JScript entry point function. This must be callable from the Index.html page and not in a module. The host will automatically call this and pass it login credentials that the plugin can use to call the service. 
 
 A plugin is a single-page-app and so it also includes JScript files (starting with PluginMain). A minimalist plugin could have the jscript as \<script\> tags directly in Index.html, but that is not recommended. 
